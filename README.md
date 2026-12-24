@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="card.svg" width="340" alt="Ashraf"/>&nbsp;<img src="right_column.svg" width="440" alt="AI Engineer | Full Stack Developer | Building AI Products"/>
+<img src="whoami.svg" width="388" alt="AI Engineer | Full Stack Developer | Building AI Products"/>&nbsp;<img src="right_column.svg" width="388" alt="GitHub streak and contribution stats"/>
 
 <br/><br/>
 

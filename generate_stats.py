@@ -25,7 +25,6 @@ GRID    = "#242424"
 FAINT   = "#1A1A1A"
 # the only permitted colour accents:
 BTN     = ("#FF5F56", "#FFBD2E", "#27C93F")
-LIVE    = "#27C93F"
 
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace"
 
@@ -148,35 +147,14 @@ def chrome(w, h, y0, title):
 
 
 def build_right_column(current, total, longest):
-    W, H = 440, 480
-    WH_H = 208                 # whoami terminal height
-    ST_Y, ST_H = 220, 260      # stats terminal offset + height
+    W, H = 388, 260
     updated = datetime.date.today().strftime("%b %d, %Y")
 
-    kt = "0;0.125;0.29;0.333;0.458;0.625;0.667;0.792;0.958;1"
-    phrases = [("AI Engineer", 132), ("Full Stack Developer", 240), ("Building AI Products", 240)]
-    widths = [
-        "0;132;132;0;0;0;0;0;0;0",
-        "0;0;0;0;240;240;0;0;0;0",
-        "0;0;0;0;0;0;0;240;240;0",
-    ]
-    clips, texts = [], []
-    for i, ((txt, tl), vals) in enumerate(zip(phrases, widths)):
-        clips.append(
-            f'<clipPath id="cp{i}"><rect x="46" y="106" width="0" height="30">'
-            f'<animate attributeName="width" values="{vals}" keyTimes="{kt}" '
-            f'dur="12s" repeatCount="indefinite"/></rect></clipPath>'
-        )
-        texts.append(
-            f'<g clip-path="url(#cp{i})"><text x="46" y="128" fill="{WHITE}" textLength="{tl}" '
-            f'lengthAdjust="spacingAndGlyphs" font-size="20">{txt}</text></g>'
-        )
-
-    cx, cy, r = 112, ST_Y + 138, 46
+    cx, cy, r = 102, 138, 46
     circ = 2 * 3.14159265 * r
 
     flame = (
-        f'<g transform="translate({cx},{ST_Y+90})">'
+        f'<g transform="translate({cx},90)">'
         f'<circle r="19" fill="{BG}"/>'
         f'<path d="M0.5,-15 C2,-8.5 6.2,-6.8 7.8,-2.4 C10,3.6 6.2,11.5 0,11.5 '
         f'C-6.2,11.5 -10,3.6 -7.8,-2.4 C-6.7,-5.4 -4.2,-6.2 -3.2,-9.2 '
@@ -191,26 +169,9 @@ def build_right_column(current, total, longest):
   <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0%" stop-color="{WHITE}"/><stop offset="100%" stop-color="{MUTED}"/>
   </linearGradient>
-  {"".join(clips)}
 </defs>
 
-{chrome(W, WH_H, 0, "ashraf@github: ~$ ./whoami.sh")}
-<text x="24" y="62" font-size="14"><tspan fill="{SILVER}">$</tspan><tspan fill="{TITLE}" dx="8">whoami --role</tspan></text>
-<text x="24" y="128" fill="{SILVER}" font-size="20">&#8250;</text>
-{"".join(texts)}
-<rect y="110" width="10" height="22" fill="{WHITE}" x="46">
-  <animate attributeName="x" values="46;178;178;46;286;286;46;286;286;46" keyTimes="{kt}" dur="12s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.45;0.5;0.95;1" dur="1.1s" repeatCount="indefinite"/>
-</rect>
-<path d="M24,158 L416,158" stroke="{GRID}"/>
-<text x="24" y="184" font-size="13"><tspan fill="{MUTED}">status:</tspan><tspan fill="{SILVER}" dx="8">building</tspan></text>
-<circle cx="404" cy="179" r="5" fill="{LIVE}"><animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/></circle>
-<circle cx="404" cy="179" r="5" fill="none" stroke="{LIVE}" stroke-width="1.5">
-  <animate attributeName="r" values="5;13;13" dur="2s" repeatCount="indefinite"/>
-  <animate attributeName="opacity" values="0.7;0;0" dur="2s" repeatCount="indefinite"/>
-</circle>
-
-{chrome(W, ST_H, ST_Y, "ashraf@github: ~$ ./stats.sh")}
+{chrome(W, H, 0, "ashraf@github: ~$ ./stats.sh")}
 <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{FAINT}" stroke-width="7"/>
 <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ring)" stroke-width="7"
         stroke-linecap="round" transform="rotate(-90 {cx} {cy})"
@@ -225,16 +186,16 @@ def build_right_column(current, total, longest):
 {flame}
 <text x="{cx}" y="{cy+13}" text-anchor="middle" fill="{WHITE}" font-size="34" font-weight="bold" opacity="0">{current}
   <animate attributeName="opacity" values="0;1" dur="0.5s" begin="0.9s" fill="freeze"/></text>
-<text x="{cx}" y="{ST_Y+212}" text-anchor="middle" fill="{SILVER}" font-size="11" letter-spacing="1.4">CURRENT STREAK</text>
-<text x="{cx}" y="{ST_Y+230}" text-anchor="middle" fill="{MUTED}" font-size="10">days in a row</text>
+<text x="{cx}" y="212" text-anchor="middle" fill="{SILVER}" font-size="11" letter-spacing="1.4">CURRENT STREAK</text>
+<text x="{cx}" y="230" text-anchor="middle" fill="{MUTED}" font-size="10">days in a row</text>
 
-<path d="M228,{ST_Y+62} L228,{ST_Y+222}" stroke="{GRID}"/>
+<path d="M204,62 L204,222" stroke="{GRID}"/>
 
-<text x="334" y="{ST_Y+108}" text-anchor="middle" fill="{WHITE}" font-size="26" font-weight="bold">{total:,}</text>
-<text x="334" y="{ST_Y+127}" text-anchor="middle" fill="{MUTED}" font-size="9.5" letter-spacing="0.8">CONTRIBUTIONS</text>
-<path d="M256,{ST_Y+150} L412,{ST_Y+150}" stroke="{GRID}"/>
-<text x="334" y="{ST_Y+186}" text-anchor="middle" fill="{WHITE}" font-size="26" font-weight="bold">{longest}</text>
-<text x="334" y="{ST_Y+205}" text-anchor="middle" fill="{MUTED}" font-size="9.5" letter-spacing="0.8">LONGEST STREAK</text>
+<text x="296" y="108" text-anchor="middle" fill="{WHITE}" font-size="26" font-weight="bold">{total:,}</text>
+<text x="296" y="127" text-anchor="middle" fill="{MUTED}" font-size="9.5" letter-spacing="0.8">CONTRIBUTIONS</text>
+<path d="M228,150 L364,150" stroke="{GRID}"/>
+<text x="296" y="186" text-anchor="middle" fill="{WHITE}" font-size="26" font-weight="bold">{longest}</text>
+<text x="296" y="205" text-anchor="middle" fill="{MUTED}" font-size="9.5" letter-spacing="0.8">LONGEST STREAK</text>
 
 <text x="{W-14}" y="{H-10}" text-anchor="end" fill="#2E2E2E" font-size="8.5">updated {updated}</text>
 </svg>'''
